@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Edikayiti - Éducation Haïti</title>
+    <style>
+        /* ===== COULEURS D'HAÏTI ===== */
+        :root {
+            --bleu-haiti: #00209F;      /* Bleu officiel du drapeau */
+            --rouge-haiti: #D21034;      /* Rouge officiel du drapeau */
+            --bleu-clair: #E6F0FF;       /* Fond bleu très pâle */
+            --rouge-clair: #FFE6E9;      /* Fond rouge très pâle */
+            --blanc: #FFFFFF;
+            --gris-clair: #F5F5F5;
+            --texte-fonce: #1A1A2E;
+        }
+
+        /* ===== RESET ET BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--texte-fonce);
+            background: var(--blanc);
+            padding-bottom: 70px;
+        }
+
+        /* ===== NAVIGATION AUX COULEURS D'HAÏTI ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: var(--bleu-haiti);
+            color: white;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,32,159,0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--rouge-haiti);
+            background: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+
+        .nav-menu {
+            display: none;
+            list-style: none;
+            background: var(--bleu-haiti);
+            padding: 10px 0;
+            border-top: 2px solid var(--rouge-haiti);
+        }
+
+        .nav-menu.show {
+            display: block;
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            font-weight: 500;
+        }
+
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            background: var(--rouge-haiti);
+            border-left: 5px solid white;
+        }
+
+        /* ===== BANDEAU HAÏTIEN ===== */
+        .haiti-flag-strip {
+            height: 5px;
+            background: linear-gradient(90deg, var(--bleu-haiti) 50%, var(--rouge-haiti) 50%);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--bleu-clair) 0%, var(--rouge-clair) 100%);
+            border-bottom: 5px solid var(--rouge-haiti);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "⚜️";
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            right: 10px;
+            bottom: -20px;
+            transform: rotate(15deg);
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            color: var(--bleu-haiti);
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--rouge-haiti);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .weight-indicator {
+            background: var(--blanc);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 0.9rem;
+            border: 2px solid var(--bleu-haiti);
+            color: var(--bleu-haiti);
+            font-weight: bold;
+        }
+
+        /* ===== CARTES ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 25px;
+            text-decoration: none;
+            color: var(--texte-fonce);
+            box-shadow: 0 4px 8px rgba(0,32,159,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 8px solid var(--bleu-haiti);
+            border-right: 2px solid var(--rouge-haiti);
+        }
+
+        .card:active {
+            transform: scale(0.98);
+            background: var(--gris-clair);
+        }
+
+        .card h3 {
+            color: var(--bleu-haiti);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3::after {
+            content: "🇭🇹";
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+
+        /* ===== LISTES DE RESSOURCES ===== */
+        .resource-list {
+            list-style: none;
+            padding: 0 20px;
+        }
+
+        .resource-list li {
+            border-bottom: 1px solid var(--bleu-clair);
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .resource-list a {
+            text-decoration: none;
+            color: var(--bleu-haiti);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .resource-meta {
+            font-size: 0.8rem;
+            color: var(--rouge-haiti);
+            font-weight: bold;
+        }
+
+        /* ===== BADGES ===== */
+        .badge {
+            background: var(--rouge-haiti);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .badge.bleu {
+            background: var(--bleu-haiti);
+        }
+
+        /* ===== BOUTON MODE ÉCONOMIE ===== */
+        .data-saver-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bleu-haiti);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            border-top: 3px solid var(--rouge-haiti);
+        }
+
+        .data-saver-btn {
+            background: var(--rouge-haiti);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            border: 2px solid white;
+        }
+
+        .data-saver-btn:active {
+            background: #B01A2C;
+            transform: scale(0.95);
+        }
+
+        /* ===== MODE ÉCONOMIE ===== */
+        body.data-saver-mode img {
+            display: none !important;
+        }
+
+        body.data-saver-mode .card {
+            border-left: 8px solid var(--rouge-haiti);
+            border-right: 2px solid var(--bleu-haiti);
+        }
+
+        /* ===== RECHERCHE ===== */
+        .search-container {
+            padding: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: 3px solid var(--bleu-haiti);
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--rouge-haiti);
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: var(--gris-clair);
+            border: 2px solid var(--bleu-haiti);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--bleu-haiti);
+        }
+
+        .filter-btn.active {
+            background: var(--rouge-haiti);
+            border-color: var(--rouge-haiti);
+            color: white;
+        }
+
+        /* ===== TÉLÉCHARGEMENTS ===== */
+        .download-section {
+            padding: 20px;
+        }
+
+        .pack-card {
+            background: linear-gradient(135deg, white 0%, var(--bleu-clair) 100%);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border-left: 8px solid var(--bleu-haiti);
+            border-right: 3px solid var(--rouge-haiti);
+            box-shadow: 0 4px 10px rgba(210,16,52,0.2);
+        }
+
+        .pack-card h3 {
+            color: var(--bleu-haiti);
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            background: var(--rouge-haiti);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 30px;
+            width: 100%;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            border: 2px solid white;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--bleu-haiti);
+            color: white;
+            margin-top: 30px;
+        }
+
+        .footer-flag {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 15px 0;
+        }
+
+        .footer-flag span {
+            width: 30px;
+            height: 30px;
+            background: var(--bleu-haiti);
+            border: 2px solid white;
+        }
+
+        .footer-flag span:last-child {
+            background: var(--rouge-haiti);
+        }
+
+        /* ===== TABLETTE ===== */
+        @media (min-width: 768px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .menu-toggle {
+                display: none;
+            }
+            
+            .nav-menu {
+                display: flex !important;
+                justify-content: center;
+                border-top: none;
+            }
+            
+            .nav-menu li a {
+                border-bottom: none;
+                padding: 15px 25px;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bandeau aux couleurs d'Haïti -->
+    <div class="haiti-flag-strip"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="menu-toggle" onclick="this.parentElement.parentElement.querySelector('.nav-menu').classList.toggle('show')">☰</button>
+            <div class="logo">Edikayiti <span>🇭🇹</span></div>
+            <div class="badge" id="poidsPage">0 KB</div>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#" onclick="afficherAccueil()" class="active">Accueil</a></li>
+            <li><a href="#" onclick="afficherNiveau('7e-9e')">7e-9e</a></li>
+            <li><a href="#" onclick="afficherNiveau('NS1-NS4')">NS1-NS4</a></li>
+            <li><a href="#" onclick="afficherRecherche()">Recherche</a></li>
+            <li><a href="#" onclick="afficherTelechargements()">Téléchargements</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main id="contenuPrincipal"></main>
+
+    <!-- Barre économie -->
+    <div class="data-saver-bar">
+        <button class="data-saver-btn" onclick="toggleDataSaver()">💾 Mode Économie</button>
+        <span id="dataStatus">Désactivé</span>
+    </div>
+
+    <!-- Footer avec drapeau -->
+    <footer>
+        <div class="footer-flag">
+            <span></span>
+            <span></span>
+        </div>
+        <p>© 2025 Edikayiti - Éducation aux couleurs d'Haïti 🇭🇹</p>
+        <p style="font-size:0.8rem; margin-top:10px;">Ressources gratuites pour tous les élèves haïtiens</p>
+    </footer>
+
+    <script>
+        // ===== DONNÉES =====
+        const ressources = {
+            accueil: `
+                <section class="hero">
+                    <h1>L'Éducation, l'outil incontournable</h1>
+                    <p class="subtitle">Ressources adaptées au curriculum haïtien</p>
+                    <div class="weight-indicator">
+                        ⚡ Cette page pèse <span id="pageWeight">calcul...</span> KB
+                    </div>
+                </section>
+                <section class="card-grid">
+                    <div class="card" onclick="afficherNiveau('7e-9e')">
+                        <h3>Classes 7e à 9e année</h3>
+                        <p>Mathématiques, Français, Créole, Sciences</p>
+                    </div>
+                    <div class="card" onclick="afficherNiveau('NS1-NS4')">
+                        <h3>Nouveau Secondaire</h3>
+                        <p>NS1, NS2, NS3, NS4 - Toutes matières</p>
+                    </div>
+                </section>
+                <section style="padding:20px">
+                    <h2 style="color: var(--bleu-haiti); border-bottom: 3px solid var(--rouge-haiti); padding-bottom:10px; margin-bottom:20px;">
+                        Ressources populaires 🇭🇹
+                    </h2>
+                    <ul class="resource-list">
+                        <li>
+                            <a href="#">📐 Mathématiques 7e - Algèbre</a>
+                            <span class="resource-meta">12 KB</span>
+                        </li>
+                        <li>
+                            <a href="#">📝 Français 8e - Grammaire</a>
+                            <span class="resource-meta">8 KB</span>
+                        </li>
+                        <li>
+                            <a href="#">🗣️ Créole 9e - Vocabulaire</a>
+                            <span class="resource-meta">10 KB</span>
+                        </li>
+                        <li>
+                            <a href="#">🌍 Histoire NS1 - Indépendance</a>
+                            <span class="resource-meta">15 KB</span>
+                        </li>
+                    </ul>
+                </section>
+            `,
+            '7e-9e': `
+                <h1 style="padding:20px 20px 0 20px; color: var(--bleu-haiti);">Ressources 7e - 9e année</h1>
+                <div class="card-grid">
+                    <div class="card"><h3>📐 Mathématiques</h3><p>Algèbre, géométrie, arithmétique</p><span class="badge bleu">8 cours</span></div>
+                    <div class="card"><h3>📝 Français</h3><p>Grammaire, conjugaison, orthographe</p><span class="badge">12 cours</span></div>
+                    <div class="card"><h3>🗣️ Créole</h3><p>Grammaire créole, littérature</p><span class="badge bleu">6 cours</span></div>
+                    <div class="card"><h3>🔬 Sciences</h3><p>Biologie, chimie, physique</p><span class="badge">10 cours</span></div>
+                </div>
+            `,
+            'NS1-NS4': `
+                <h1 style="padding:20px 20px 0 20px; color: var(--bleu-haiti);">Ressources Nouveau Secondaire</h1>
+                <div class="card-grid">
+                    <div class="card"><h3>📐 Mathématiques NS1</h3><p>Fonctions, équations, statistiques</p><span class="badge">15 cours</span></div>
+                    <div class="card"><h3>🔬 Physique NS2</h3><p>Mécanique, électricité, optique</p><span class="badge bleu">10 cours</span></div>
+                    <div class="card"><h3>📝 Français NS3</h3><p>Littérature, dissertation, commentaire</p><span class="badge">8 cours</span></div>
+                    <div class="card"><h3>🌍 Histoire NS4</h3><p>Histoire d'Haïti, géographie</p><span class="badge bleu">12 cours</span></div>
+                </div>
+            `,
+            recherche: `
+                <div class="search-container">
+                    <h1 style="color: var(--bleu-haiti);">Rechercher des ressources</h1>
+                    <input type="text" id="searchInput" class="search-box" placeholder="Ex: mathématiques, français, histoire...">
+                    <div class="filters">
+                        <button class="filter-btn active" onclick="filterByLevel('all')">Tous</button>
+                        <button class="filter-btn" onclick="filterByLevel('7e')">7e-9e</button>
+                        <button class="filter-btn" onclick="filterByLevel('ns')">NS1-NS4</button>
+                    </div>
+                    <button class="download-btn" style="margin:20px 0;" onclick="rechercher()">🔍 Rechercher</button>
+                    <div id="resultatsRecherche"></div>
+                </div>
+            `,
+            telechargements: `
+                <div class="download-section">
+                    <h1 style="color: var(--bleu-haiti);">Téléchargements</h1>
+                    <div class="pack-card">
+                        <h3>📘 Pack Mathématiques 7e</h3>
+                        <p>10 fiches de cours + exercices corrigés</p>
+                        <p class="resource-meta">Poids total: 156 KB • 12 fichiers</p>
+                        <button class="download-btn" onclick="downloadResource()">⬇️ Télécharger le pack</button>
+                    </div>
+                    <div class="pack-card">
+                        <h3>📗 Pack Français 8e</h3>
+                        <p>Grammaire, conjugaison, orthographe</p>
+                        <p class="resource-meta">Poids total: 142 KB • 8 fichiers</p>
+                        <button class="download-btn" onclick="downloadResource()">⬇️ Télécharger le pack</button>
+                    </div>
+                    <div class="pack-card">
+                        <h3>📙 Histoire d'Haïti</h3>
+                        <p>De l'indépendance à nos jours - Fiche complète</p>
+                        <p class="resource-meta">Poids: 45 KB</p>
+                        <button class="download-btn" style="background: var(--bleu-haiti);" onclick="saveOffline()">💾 Garder hors-ligne</button>
+                    </div>
+                </div>
+            `
+        };
+
+        // ===== FONCTIONS =====
+        function afficherAccueil() {
+            document.getElementById('contenuPrincipal').innerHTML = ressources.accueil;
+            calculerPoids();
+            mettreAJourActif('Accueil');
+        }
+
+        function afficherNiveau(niveau) {
+            document.getElementById('contenuPrincipal').innerHTML = ressources[niveau];
+            calculerPoids();
+            mettreAJourActif(niveau);
+        }
+
+        function afficherRecherche() {
+            document.getElementById('contenuPrincipal').innerHTML = ressources.recherche;
+            calculerPoids();
+            mettreAJourActif('Recherche');
+        }
+
+        function afficherTelechargements() {
+            document.getElementById('contenuPrincipal').innerHTML = ressources.telechargements;
+            calculerPoids();
+            mettreAJourActif('Téléchargements');
+        }
+
+        function mettreAJourActif(page) {
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.classList.remove('active');
+                if(link.textContent.includes(page)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function rechercher() {
+            const query = document.getElementById('searchInput')?.value || '';
+            const results = document.getElementById('resultatsRecherche');
+            results.innerHTML = `
+                <h3 style="color: var(--bleu-haiti); margin:20px 0;">Résultats pour "${query}":</h3>
+                <ul class="resource-list">
+                    <li><a href="#">📐 Mathématiques - Algèbre (7e)</a> <span class="resource-meta">12 KB</span></li>
+                    <li><a href="#">📝 Français - Grammaire (8e)</a> <span class="resource-meta">8 KB</span></li>
+                </ul>
+            `;
+        }
+
+        function filterByLevel(level) {
+            alert('Filtre: ' + level);
+        }
+
+        function toggleDataSaver() {
+            document.body.classList.toggle('data-saver-mode');
+            const status = document.getElementById('dataStatus');
+            if(document.body.classList.contains('data-saver-mode')) {
+                status.textContent = 'Activé';
+                status.style.color = '#FFE6E9';
+            } else {
+                status.textContent = 'Désactivé';
+                status.style.color = 'white';
+            }
+        }
+
+        function downloadResource() {
+            alert('📥 Téléchargement démarré');
+        }
+
+        function saveOffline() {
+            alert('💾 Contenu sauvegardé pour consultation hors-ligne');
+        }
+
+        function calculerPoids() {
+            setTimeout(() => {
+                const poids = (document.documentElement.innerHTML.length / 1024).toFixed(2);
+                document.getElementById('poidsPage').textContent = poids + ' KB';
+                const pageWeight = document.getElementById('pageWeight');
+                if(pageWeight) pageWeight.textContent = poids;
+            }, 100);
+        }
+
+        // Initialisation
+        afficherAccueil();
+    </script>
+</body>
+</html>
